@@ -1,0 +1,66 @@
+@theme {
+  /* Brand colors */
+  --color-primary-navy: #0a0e1a;
+  --color-primary-navy-light: #10182b;
+  --color-primary-blue: #0b5fff;
+  --color-primary-blue-dark: #0947c9;
+  --color-accent-green: #22c55e;
+  --color-accent-green-light: #4ade80;
+  --color-accent-orange: #f97316;
+  --color-accent-orange-light: #fb923c;
+  --color-accent-teal: #22d3ee;
+
+  /* Text */
+  --color-text-dark: #0f172a;
+  --color-text-muted: #64748b;
+  --color-text-light: #e2e8f0;
+  --color-text-light-muted: #94a3b8;
+
+  /* Surfaces */
+  --color-surface-white: #ffffff;
+  --color-surface-light-gray: #f8fafc;
+  --color-surface-border: #e2e8f0;
+
+  /* Typography */
+  --font-heading: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius */
+  --radius-card: 1.25rem;
+  --radius-card-lg: 1.5rem;
+
+  /* Shadows */
+  --shadow-card: 0 10px 30px -10px rgb(15 23 42 / 0.12);
+  --shadow-card-lg: 0 20px 45px -15px rgb(15 23 42 / 0.18);
+  --shadow-glow-blue: 0 0 40px rgb(11 95 255 / 0.35);
+  --shadow-glow-green: 0 0 40px rgb(34 197 94 / 0.35);
+
+  --header-height: 5rem;
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 200ms;
+  --duration-base: 400ms;
+  --duration-slow: 700ms;
+
+  --transition-fast: var(--duration-fast) var(--ease-standard);
+  --transition-base: var(--duration-base) var(--ease-standard);
+  --transition-slow: var(--duration-slow) var(--ease-standard);
+
+  --stagger-1: 0ms;
+  --stagger-2: 150ms;
+  --stagger-3: 300ms;
+  --duration-float: 3600ms;
+
+  --section-gap-y-mobile: 5rem;
+  --section-gap-y-desktop: 7rem;
+}
+
+/* Dark mode: only the neutral surface/text tokens change — brand colors
+   (primary-navy, primary-blue, accent-*) already read correctly on dark. */
+:root.dark {
+  --color-surface-white: #1e293b;
+  --color-surface-light-gray: #10182b;
+  --color-surface-border: #243449;
+  --color-text-dark: #e2e8f0;
+  --color-text-muted: #94a3b8;
+}

@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "./styles/theme.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-surface-white);
+  color: var(--color-text-dark);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.dark body {
+  background-color: var(--color-primary-navy);
+  color: var(--color-text-light);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+.th-first-screen {
+  min-height: 100vh;
+}
+
+@supports (height: 100svh) {
+  .th-first-screen {
+    min-height: 100svh;
+  }
+}
+
+@keyframes thFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.th-enter {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: thFadeUp var(--duration-slow) var(--ease-standard) forwards;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+@keyframes thFloat {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+.th-float {
+  animation: thFloat var(--duration-float) var(--ease-standard) infinite alternate;
+  animation-delay: var(--float-delay, 0ms);
+}
+
+.th-carousel-image {
+  transition: opacity var(--transition-slow);
+  will-change: opacity;
+}
+
+.th-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.th-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes thTabIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.th-tab-panel {
+  animation: thTabIn var(--transition-base) forwards;
+}
+
+@keyframes thPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.th-page-enter {
+  animation: thPageIn var(--transition-base) forwards;
+}
+
+.th-transition {
+  transition:
+    background-color var(--transition-base),
+    box-shadow var(--transition-base),
+    backdrop-filter var(--transition-base),
+    transform var(--transition-base),
+    opacity var(--transition-base),
+    color var(--transition-base);
+}
+
+@keyframes thWhatsappPing {
+  from {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.th-whatsapp-ping {
+  animation: thWhatsappPing 2.2s var(--ease-standard) infinite;
+}
+
+.th-scroll-top {
+  opacity: 0;
+  transform: translateY(0.75rem) scale(0.75);
+  pointer-events: none;
+  transition:
+    opacity var(--transition-base),
+    transform var(--transition-base),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.th-scroll-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.th-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .th-enter,
+  .th-float {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .th-carousel-image {
+    transition: none;
+  }
+
+  .th-reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .th-tab-panel,
+  .th-page-enter {
+    animation: none;
+  }
+
+  .th-whatsapp-ping {
+    animation: none;
+    opacity: 0;
+  }
+
+  .th-scroll-top {
+    transition: opacity var(--transition-fast);
+    transform: none;
+  }
+
+  .th-scroll-top.is-visible {
+    transform: none;
+  }
+}
