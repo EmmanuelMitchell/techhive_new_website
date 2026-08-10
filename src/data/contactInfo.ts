@@ -5,7 +5,22 @@ import { LinkedinIcon, FacebookIcon, WhatsappIcon } from "../assets/icons/Social
 export const whatsappNumber = "23277345020";
 export const whatsappLink = `https://wa.me/${whatsappNumber}`;
 
-export const contactInfo = {
+export interface ContactInfoRow {
+  icon: LucideIcon;
+  label: string;
+  lines: string[];
+}
+
+export interface ContactInfoLinkRow extends ContactInfoRow {
+  href: (line: string) => string;
+}
+
+export const contactInfo: {
+  headOffice: ContactInfoRow;
+  email: ContactInfoLinkRow;
+  phone: ContactInfoLinkRow;
+  hours: ContactInfoRow;
+} = {
   headOffice: {
     icon: MapPin,
     label: "Our Office",

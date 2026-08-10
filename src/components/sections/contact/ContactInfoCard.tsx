@@ -1,8 +1,13 @@
 import IconBadge from "../../ui/IconBadge";
-import { contactInfo, socialLinks } from "../../../data/contactInfo";
+import { contactInfo, socialLinks, type ContactInfoRow, type ContactInfoLinkRow } from "../../../data/contactInfo";
 
 export default function ContactInfoCard() {
-  const rows = [contactInfo.headOffice, contactInfo.email, contactInfo.phone, contactInfo.hours];
+  const rows: (ContactInfoRow | ContactInfoLinkRow)[] = [
+    contactInfo.headOffice,
+    contactInfo.email,
+    contactInfo.phone,
+    contactInfo.hours,
+  ];
 
   return (
     <div className="rounded-card-lg bg-surface-white p-8 shadow-card">
