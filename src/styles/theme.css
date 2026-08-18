@@ -34,6 +34,14 @@
   --shadow-card-lg: 0 20px 45px -15px rgb(15 23 42 / 0.18);
   --shadow-glow-blue: 0 0 40px rgb(11 95 255 / 0.35);
   --shadow-glow-green: 0 0 40px rgb(34 197 94 / 0.35);
+  --shadow-glow-orange: 0 0 40px rgb(249 115 22 / 0.35);
+  --shadow-glow-teal: 0 0 40px rgb(34 211 238 / 0.35);
+  --shadow-glass: 0 8px 32px -8px rgb(15 23 42 / 0.25);
+
+  /* Glass surfaces */
+  --color-glass-light: rgb(255 255 255 / 0.65);
+  --color-glass-dark: rgb(16 24 43 / 0.55);
+  --color-glass-border: rgb(255 255 255 / 0.14);
 
   --header-height: 5rem;
 
@@ -63,4 +71,7 @@
   --color-surface-border: #243449;
   --color-text-dark: #e2e8f0;
   --color-text-muted: #94a3b8;
+  --color-glass-light: rgb(30 41 59 / 0.55);
+  --shadow-card: 0 10px 30px -10px rgb(0 0 0 / 0.35);
+  --shadow-card-lg: 0 20px 45px -15px rgb(0 0 0 / 0.45);
 }

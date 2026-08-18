@@ -23,8 +23,9 @@ const accentIconColor: Record<TelcoService["accent"], "blue" | "green" | "orange
 
 export default function TelcoServicesGrid() {
   return (
-    <section id="telco-solutions" className="bg-surface-light-gray py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="telco-solutions" className="relative overflow-hidden bg-surface-light-gray py-20 lg:py-28">
+      <div className="th-dot-pattern pointer-events-none absolute inset-0 opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Our Telco Solutions"
           heading="Comprehensive. Scalable. Future-Ready."
@@ -35,8 +36,13 @@ export default function TelcoServicesGrid() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {telcoServices.map((service, i) => (
             <Reveal key={service.title} delay={(i % 5) * 90}>
-              <Card className={`flex h-full flex-col gap-4 border-t-4 p-6 ${accentBorder[service.accent]}`}>
-                <IconBadge icon={service.icon} color={accentIconColor[service.accent]} size="md" />
+              <Card className={`group flex h-full flex-col gap-4 border-t-4 p-6 ${accentBorder[service.accent]}`}>
+                <IconBadge
+                  icon={service.icon}
+                  color={accentIconColor[service.accent]}
+                  size="md"
+                  className="transition-transform duration-300 group-hover:scale-110"
+                />
                 <h3 className="font-heading text-base font-bold text-text-dark">{service.title}</h3>
                 <p className="text-sm text-text-muted">{service.description}</p>
                 <ul className="mt-auto flex flex-col gap-2">

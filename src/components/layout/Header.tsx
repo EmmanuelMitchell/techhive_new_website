@@ -27,10 +27,10 @@ function LanguageDropdown({ light }: { light: boolean }) {
       >
         <Globe size={16} />
         {current.code}
-        <ChevronDown size={14} />
+        <ChevronDown size={14} className={`th-transition ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-36 overflow-hidden rounded-xl bg-white py-1 shadow-card-lg dark:bg-surface-white">
+        <div className="th-glass absolute right-0 top-full mt-2 w-36 overflow-hidden rounded-xl py-1">
           {languageOptions.map((option) => (
             <button
               key={option.code}
@@ -39,7 +39,7 @@ function LanguageDropdown({ light }: { light: boolean }) {
                 setCurrent(option);
                 setOpen(false);
               }}
-              className="flex w-full items-center justify-between px-4 py-2 text-sm text-text-dark hover:bg-surface-light-gray"
+              className="flex w-full items-center justify-between px-4 py-2 text-sm text-text-dark hover:bg-primary-blue/10 dark:text-text-light"
             >
               <span>{option.label}</span>
               <span className="text-text-muted">{option.code}</span>
@@ -59,17 +59,22 @@ export default function Header() {
 
   return (
     <header
-      className={`th-transition fixed inset-x-0 top-0 z-50 ${
+      className={`th-transition fixed inset-x-0 top-0 z-50 border-b ${
         !isHome
-          ? "bg-white/95 backdrop-blur shadow-sm dark:bg-primary-navy/95"
+          ? "border-surface-border bg-white/80 backdrop-blur-xl shadow-sm dark:bg-primary-navy/80"
           : scrolled
-            ? "bg-primary-navy/95 backdrop-blur-md shadow-card-lg"
-            : "bg-transparent"
+            ? "border-white/10 bg-primary-navy/80 backdrop-blur-xl shadow-card-lg"
+            : "border-transparent bg-transparent"
       }`}
     >
+      <span
+        className={`absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-primary-blue/60 to-transparent transition-opacity duration-300 ${
+          scrolled || !isHome ? "opacity-100" : "opacity-0"
+        }`}
+      />
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-3" onClick={() => setMobileOpen(false)}>
-          <Logo className="h-10 w-10" />
+        <Link to="/" className="group flex items-center gap-3" onClick={() => setMobileOpen(false)}>
+          <Logo className="h-10 w-10 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" />
           <span className="flex flex-col leading-tight">
             <span className={`font-heading text-lg font-bold ${isHome ? "text-white" : "text-text-dark"}`}>
               TECH <span className="text-accent-orange">HIVE</span>
@@ -99,9 +104,11 @@ export default function Header() {
                 }`}
               >
                 {link.label}
-                {active && (
-                  <span className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-primary-blue to-accent-green" />
-                )}
+                <span
+                  className={`absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-primary-blue via-accent-teal to-accent-green transition-transform duration-300 ${
+                    active ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
               </Link>
             );
           })}
@@ -125,8 +132,12 @@ export default function Header() {
         </button>
       </div>
 
-      {mobileOpen && (
-        <div className="border-t border-surface-border bg-white px-4 pb-6 pt-2 shadow-card-lg dark:bg-surface-white lg:hidden">
+      <div
+        className={`overflow-hidden border-t border-surface-border bg-white/95 backdrop-blur-xl shadow-card-lg transition-all duration-300 ease-standard dark:bg-primary-navy/95 lg:hidden ${
+          mobileOpen ? "max-h-[28rem] opacity-100" : "max-h-0 opacity-0"
+        }`}
+      >
+        <div className="px-4 pb-6 pt-2">
           <nav className="flex flex-col gap-1">
             {navLinks.map((link) => {
               const active = isLinkActive(pathname, link.href);
@@ -151,7 +162,7 @@ export default function Header() {
             </Button>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

@@ -26,7 +26,7 @@ export default function ScrollToTopButton() {
       aria-label="Scroll back to top"
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
-      className={`th-scroll-top fixed bottom-[5.5rem] right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-primary-navy text-white shadow-card-lg hover:bg-primary-navy-light hover:shadow-glow-blue sm:bottom-[5.75rem] sm:right-6 ${
+      className={`th-scroll-top fixed bottom-[5.5rem] right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-primary-navy to-primary-navy-light text-white shadow-card-lg transition-all duration-200 hover:-translate-y-0.5 hover:from-primary-blue hover:to-accent-green hover:shadow-glow-blue sm:bottom-[5.75rem] sm:right-6 ${
         visible ? "is-visible" : ""
       }`}
     >

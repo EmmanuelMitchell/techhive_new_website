@@ -9,8 +9,13 @@ export default function Footer() {
   const { headOffice, email, phone, hours } = contactInfo;
 
   return (
-    <footer className="bg-primary-navy text-text-light">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <footer className="relative overflow-hidden bg-primary-navy text-text-light">
+      <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary-blue/70 to-transparent" />
+      <div className="th-blob th-blob-pulse -left-24 -top-24 h-72 w-72 bg-primary-blue/25" />
+      <div className="th-blob th-blob-pulse th-blob-delay -right-24 bottom-0 h-80 w-80 bg-accent-green/15" />
+      <div className="th-grid-pattern pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" />
+
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-4 lg:col-span-1">
             <Link to="/" className="flex items-center gap-3">
@@ -32,7 +37,7 @@ export default function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-primary-blue"
+                  className="th-glass-navy flex h-9 w-9 items-center justify-center rounded-full text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-gradient-to-br hover:from-primary-blue hover:to-accent-green hover:shadow-glow-blue"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -45,7 +50,11 @@ export default function Footer() {
             <ul className="mt-4 flex flex-col gap-3">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link to={link.href} className="text-sm text-text-light-muted transition-colors hover:text-accent-green">
+                  <Link
+                    to={link.href}
+                    className="group inline-flex items-center gap-1.5 text-sm text-text-light-muted transition-colors hover:text-accent-green"
+                  >
+                    <span className="h-px w-0 bg-accent-green transition-all duration-200 group-hover:w-3" />
                     {link.label}
                   </Link>
                 </li>
@@ -58,7 +67,11 @@ export default function Footer() {
             <ul className="mt-4 flex flex-col gap-3">
               {footerServiceLinks.map((link) => (
                 <li key={link.label}>
-                  <Link to={link.href} className="text-sm text-text-light-muted transition-colors hover:text-accent-green">
+                  <Link
+                    to={link.href}
+                    className="group inline-flex items-center gap-1.5 text-sm text-text-light-muted transition-colors hover:text-accent-green"
+                  >
+                    <span className="h-px w-0 bg-accent-green transition-all duration-200 group-hover:w-3" />
                     {link.label}
                   </Link>
                 </li>
@@ -102,7 +115,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-6 text-xs text-text-light-muted sm:flex-row sm:justify-between sm:px-6 lg:px-8">
           <p>&copy; {year} Tech Hive Innovations. All rights reserved.</p>
           <div className="flex items-center gap-4">

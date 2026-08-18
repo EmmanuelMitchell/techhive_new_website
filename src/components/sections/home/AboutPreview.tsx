@@ -12,8 +12,9 @@ export default function AboutPreview() {
   const MissionIcon = missionCallout.icon;
 
   return (
-    <section className="bg-surface-white py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-surface-white py-20 lg:py-28">
+      <div className="th-blob th-blob-pulse -left-32 top-1/3 h-96 w-96 bg-primary-blue/10" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading eyebrow={eyebrow} heading={heading} className="mb-14" />
 
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:items-center">
@@ -25,8 +26,8 @@ export default function AboutPreview() {
                 {p}
               </p>
             ))}
-            <div className="mt-2 flex gap-4 rounded-card border border-surface-border bg-surface-light-gray p-6">
-              <IconBadge icon={MissionIcon} color="blue" size="lg" className="shrink-0" />
+            <div className="th-gradient-border mt-2 flex gap-4 rounded-card border border-surface-border bg-surface-light-gray p-6">
+              <IconBadge icon={MissionIcon} color="gradient" size="lg" className="shrink-0" />
               <div>
                 <p className="text-xs font-bold tracking-wide text-primary-blue">{missionCallout.title}</p>
                 <p className="mt-1 text-sm leading-relaxed text-text-muted">{missionCallout.text}</p>
@@ -35,10 +36,11 @@ export default function AboutPreview() {
           </Reveal>
 
           <Reveal delay={150} className="relative h-[420px] sm:h-[480px]">
+            <div className="absolute right-0 top-0 h-4/5 w-4/5 rounded-card-lg bg-gradient-to-br from-primary-blue/40 via-accent-teal/30 to-accent-green/40 opacity-0 blur-2xl transition-opacity duration-500 hover:opacity-60" />
             <img
               src={officeImage}
               alt="Tech Hive Innovations modern glass office building"
-              className="absolute right-0 top-0 h-4/5 w-4/5 rounded-card-lg object-cover shadow-card-lg"
+              className="absolute right-0 top-0 h-4/5 w-4/5 rounded-card-lg object-cover shadow-card-lg transition-transform duration-500 hover:scale-[1.02]"
             />
             <img
               src={teamImage}
@@ -55,7 +57,7 @@ export default function AboutPreview() {
               {aboutFloatingBadges.map((badge, i) => (
                 <div
                   key={badge.label}
-                  className={`flex items-center gap-2 rounded-2xl bg-surface-white px-3 py-2 shadow-card-lg ${i === 1 ? "ml-6" : ""}`}
+                  className={`th-glass flex items-center gap-2 rounded-2xl px-3 py-2 ${i === 1 ? "ml-6" : ""}`}
                 >
                   <IconBadge icon={badge.icon} size="sm" color={i === 0 ? "blue" : i === 1 ? "green" : "orange"} />
                   <span className="whitespace-nowrap text-xs font-semibold text-text-dark">{badge.label}</span>

@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-export type IconBadgeColor = "blue" | "green" | "orange" | "teal" | "navy" | "white";
+export type IconBadgeColor = "blue" | "green" | "orange" | "teal" | "navy" | "white" | "gradient";
 
 interface IconBadgeProps {
   icon: LucideIcon;
@@ -16,6 +16,7 @@ const colorClasses: Record<IconBadgeColor, string> = {
   teal: "bg-accent-teal/10 text-accent-teal",
   navy: "bg-primary-navy/10 text-primary-navy",
   white: "bg-white text-primary-blue shadow-card",
+  gradient: "bg-gradient-to-br from-primary-blue via-accent-teal to-accent-green text-white shadow-glow-blue",
 };
 
 const sizeClasses = {
@@ -33,7 +34,7 @@ const iconSizes = {
 export default function IconBadge({ icon: Icon, color = "blue", size = "md", className = "" }: IconBadgeProps) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-2xl ${sizeClasses[size]} ${colorClasses[color]} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-2xl transition-transform duration-300 ${sizeClasses[size]} ${colorClasses[color]} ${className}`}
     >
       <Icon size={iconSizes[size]} strokeWidth={2} />
     </span>

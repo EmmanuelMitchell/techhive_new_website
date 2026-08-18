@@ -30,8 +30,10 @@ export default function StatsBar({ className }: StatsBarProps) {
   const { ref, inView } = useInView<HTMLElement>({ threshold: 0.35 }, true);
 
   return (
-    <section ref={ref} className={`bg-primary-navy-light ${className ?? ""}`}>
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <section ref={ref} className={`relative overflow-hidden bg-primary-navy-light ${className ?? ""}`}>
+      <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-teal/50 to-transparent" />
+      <div className="th-grid-pattern pointer-events-none absolute inset-0 opacity-30" />
+      <div className="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex gap-6 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:gap-x-6 sm:gap-y-8 sm:overflow-visible sm:pb-0 lg:grid-cols-5">
           {stats.map((stat) => (
             <AnimatedStatItem key={stat.label} icon={stat.icon} value={stat.value} label={stat.label} enabled={inView} />

@@ -10,14 +10,19 @@ export default function ContactInfoCard() {
   ];
 
   return (
-    <div className="rounded-card-lg bg-surface-white p-8 shadow-card">
+    <div className="th-gradient-border rounded-card-lg bg-surface-white p-8 shadow-card">
       <h2 className="font-heading text-xl font-bold text-text-dark">Get in Touch</h2>
       <span className="mt-2 block h-1 w-10 rounded-full bg-gradient-to-r from-primary-blue to-accent-green" />
 
       <div className="mt-6 flex flex-col gap-6">
         {rows.map((row) => (
-          <div key={row.label} className="flex items-start gap-4">
-            <IconBadge icon={row.icon} color="blue" size="md" />
+          <div key={row.label} className="group flex items-start gap-4">
+            <IconBadge
+              icon={row.icon}
+              color="blue"
+              size="md"
+              className="transition-transform duration-300 group-hover:scale-110 group-hover:bg-primary-blue group-hover:text-white"
+            />
             <div>
               <p className="text-sm font-bold text-text-dark">{row.label}</p>
               {row.lines.map((line) =>

@@ -41,9 +41,9 @@ function ServicesTabBar({ active, onChange }: { active: TabKey; onChange: (key: 
   }, [active]);
 
   return (
-    <div className="relative flex w-full gap-1 overflow-x-auto rounded-full bg-surface-light-gray p-1.5 sm:w-fit">
+    <div className="relative flex w-full gap-1 overflow-x-auto rounded-full bg-surface-light-gray p-1.5 shadow-card sm:w-fit">
       <span
-        className="absolute top-1.5 bottom-1.5 rounded-full bg-gradient-to-r from-primary-blue to-accent-green"
+        className="th-gradient-animate absolute top-1.5 bottom-1.5 rounded-full bg-gradient-to-r from-primary-blue via-accent-teal to-accent-green shadow-glow-blue"
         style={{
           width: indicator.width,
           transform: `translateX(${indicator.left}px)`,

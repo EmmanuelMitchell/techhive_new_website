@@ -17,17 +17,24 @@ export default function ContactHero() {
       <img
         src={handGlowImage}
         alt="Hand holding a glowing sphere representing cloud technology"
-        className="absolute inset-0 h-full w-full object-cover opacity-40"
+        className="absolute inset-0 h-full w-full object-cover opacity-70"
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-primary-navy/70 via-primary-navy/80 to-primary-navy" />
+      <div className="absolute inset-0 bg-gradient-to-r from-primary-navy via-primary-navy/75 to-primary-navy/25" />
+      <div className="absolute inset-0 bg-gradient-to-b from-primary-navy/35 via-transparent to-primary-navy" />
+      <div className="th-grid-pattern pointer-events-none absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <div className="th-blob th-blob-pulse -right-16 top-0 h-72 w-72 bg-accent-teal/20" />
+      <div className="th-blob th-blob-pulse th-blob-delay -left-16 bottom-0 h-72 w-72 bg-primary-blue/25" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Breadcrumb items={[{ label: "Contact Us" }]} light />
 
         <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div className="flex flex-col gap-6">
-            <p className="text-xs font-semibold tracking-widest text-accent-teal">&rarr; LET&apos;S TALK</p>
-            <h1 className="font-heading text-4xl font-bold leading-tight text-white sm:text-5xl">
+            <span className="th-glass-navy inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-widest text-accent-teal">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-green" />
+              &rarr; LET&apos;S TALK
+            </span>
+            <h1 className="th-enter font-heading text-4xl font-bold leading-tight text-white sm:text-5xl">
               We&apos;re Here to
               <br />
               <span className="bg-gradient-to-r from-accent-green to-primary-blue bg-clip-text text-transparent">
@@ -55,12 +62,12 @@ export default function ContactHero() {
           <div className="relative h-72 sm:h-96">
             <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent-teal/30" />
             <div className="absolute left-1/2 top-1/2 h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent-teal/40" />
-            <div className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary-blue/10">
+            <div className="th-ring-pulse absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-primary-blue/20 to-accent-teal/10">
               <Globe2 className="h-12 w-12 text-accent-teal" strokeWidth={1.5} />
             </div>
             {floatingIcons.map(({ icon, position }, i) => (
-              <div key={i} className={`absolute rounded-2xl bg-white/95 p-1.5 shadow-card-lg ${position}`}>
-                <IconBadge icon={icon} size="sm" color={i % 2 === 0 ? "blue" : "green"} />
+              <div key={i} className={`th-float th-glass-navy absolute rounded-2xl p-1.5 ${position}`} style={{ ["--float-delay" as never]: `${i * 200}ms` }}>
+                <IconBadge icon={icon} size="sm" color="white" />
               </div>
             ))}
           </div>

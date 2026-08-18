@@ -1,5 +1,6 @@
 import { Building2 } from "lucide-react";
 import Card from "../../ui/Card";
+import IconBadge from "../../ui/IconBadge";
 import SectionHeading from "../../ui/SectionHeading";
 import Reveal from "../../ui/Reveal";
 import type { Partner } from "../../../data/partners";
@@ -10,8 +11,9 @@ interface PartnersGridProps {
 
 export default function PartnersGrid({ partners }: PartnersGridProps) {
   return (
-    <section className="bg-surface-white py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-surface-white py-20 lg:py-28">
+      <div className="th-dot-pattern pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Our Network"
           heading={
@@ -28,9 +30,14 @@ export default function PartnersGrid({ partners }: PartnersGridProps) {
             <Reveal key={partner.name} delay={Math.min(i * 60, 480)}>
               <Card
                 hover={false}
-                className="th-transition flex h-32 flex-col items-center justify-center gap-3 border border-surface-border p-6 text-center hover:scale-105 hover:shadow-card-lg"
+                className="th-transition group flex h-32 flex-col items-center justify-center gap-3 border border-surface-border p-6 text-center hover:scale-105 hover:shadow-card-lg"
               >
-                <Building2 className="h-7 w-7 text-primary-blue" strokeWidth={1.5} />
+                <IconBadge
+                  icon={Building2}
+                  color="blue"
+                  size="md"
+                  className="transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-to-br group-hover:from-primary-blue group-hover:to-accent-green group-hover:text-white group-hover:shadow-glow-blue"
+                />
                 <span className="text-sm font-semibold text-text-dark">{partner.name}</span>
               </Card>
             </Reveal>

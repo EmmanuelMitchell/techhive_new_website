@@ -54,16 +54,22 @@ export default function HeroSection({ className }: HeroSectionProps) {
           src={slide.src}
           alt={slide.alt}
           className={`th-carousel-image absolute inset-0 h-full w-full object-cover ${
-            i === activeIndex ? "opacity-40" : "opacity-0"
+            i === activeIndex ? "opacity-70" : "opacity-0"
           }`}
         />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-b from-primary-navy/70 via-primary-navy/80 to-primary-navy" />
+      <div className="absolute inset-0 bg-gradient-to-r from-primary-navy via-primary-navy/75 to-primary-navy/25" />
+      <div className="absolute inset-0 bg-gradient-to-b from-primary-navy/35 via-transparent to-primary-navy" />
+      <div className="th-grid-pattern pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <div className="th-blob th-blob-pulse -left-20 top-1/4 h-80 w-80 bg-primary-blue/30" />
+      <div className="th-blob th-blob-pulse th-blob-delay right-0 top-0 h-96 w-96 bg-accent-teal/15" />
+      <div className="th-blob th-blob-pulse bottom-0 left-1/3 h-72 w-72 bg-accent-green/15" />
       <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-4 pb-16 pt-8 sm:px-6 sm:pt-10 lg:justify-center lg:px-8 lg:py-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div className="flex flex-col gap-6 sm:gap-6">
-            <div className="inline-flex w-fit items-center  gap-2 text-xs font-semibold tracking-widest text-accent-teal">
-            TECH HIVE INNOVATIONS <ArrowRight size={14} />
+            <div className="th-glass-navy inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold tracking-widest text-accent-teal">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent-green" />
+              TECH HIVE INNOVATIONS <ArrowRight size={14} />
             </div>
             <h1 className="th-enter font-heading text-3xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl" style={{ ["--enter-delay" as never]: "var(--stagger-1)" }}>
               Empowering Africa&apos;s
@@ -94,20 +100,20 @@ export default function HeroSection({ className }: HeroSectionProps) {
           </div>
 
           <div className="relative hidden h-[420px] lg:block">
-            <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-blue/20 blur-3xl" />
+            <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-primary-blue/30 via-accent-teal/20 to-accent-green/20 blur-3xl" />
             <div className="absolute left-1/2 top-1/2 flex h-40 w-40 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-accent-teal/40">
-              <div className="flex h-24 w-24 items-center justify-center rounded-full border border-accent-teal/60 bg-primary-navy-light">
+              <div className="th-ring-pulse flex h-24 w-24 items-center justify-center rounded-full border border-accent-teal/60 bg-gradient-to-br from-primary-navy-light to-primary-navy">
                 <RadioTower className="h-10 w-10 text-accent-teal" />
               </div>
             </div>
             {heroFloatingBadges.map((badge, i) => (
               <div
                 key={badge.label}
-                className={`th-float absolute flex items-center gap-2 rounded-2xl bg-white/95 px-3 py-2 shadow-card-lg ${badgePositions[i]}`}
+                className={`th-float th-glass-navy absolute flex items-center gap-2 rounded-2xl px-3 py-2 shadow-card-lg ${badgePositions[i]}`}
                 style={{ ["--float-delay" as never]: `${i * 220}ms` }}
               >
-                <IconBadge icon={badge.icon} size="sm" color={i % 2 === 0 ? "blue" : "green"} />
-                <span className="whitespace-nowrap text-xs font-semibold text-slate-900">{badge.label}</span>
+                <IconBadge icon={badge.icon} size="sm" color="white" />
+                <span className="whitespace-nowrap text-xs font-semibold text-white">{badge.label}</span>
               </div>
             ))}
           </div>

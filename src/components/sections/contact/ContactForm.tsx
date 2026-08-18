@@ -61,12 +61,13 @@ export default function ContactForm() {
   }
 
   const inputClasses =
-    "w-full rounded-xl border border-surface-border bg-surface-white px-4 py-3 text-sm text-text-dark placeholder:text-text-muted/70 focus:border-primary-blue focus:outline-none focus:ring-2 focus:ring-primary-blue/20";
+    "w-full rounded-xl border border-surface-border bg-surface-white px-4 py-3 text-sm text-text-dark placeholder:text-text-muted/70 transition-all duration-200 focus:border-primary-blue focus:outline-none focus:ring-4 focus:ring-primary-blue/15";
 
   return (
-    <div className="rounded-card-lg bg-surface-white p-8 shadow-card">
+    <div className="th-gradient-border rounded-card-lg bg-surface-white p-8 shadow-card">
       <h2 className="font-heading text-xl font-bold text-text-dark">Send Us a Message</h2>
-      <p className="mt-1 text-sm text-text-muted">Fill in the form below and we&apos;ll get back to you shortly.</p>
+      <span className="mt-2 block h-1 w-10 rounded-full bg-gradient-to-r from-primary-blue to-accent-green" />
+      <p className="mt-3 text-sm text-text-muted">Fill in the form below and we&apos;ll get back to you shortly.</p>
 
       <form className="mt-6 flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">

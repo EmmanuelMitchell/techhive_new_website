@@ -12,8 +12,8 @@ export default function StatItem({ icon: Icon, value, label, theme = "dark" }: S
   const labelColor = theme === "dark" ? "text-text-light-muted" : "text-text-muted";
 
   return (
-    <div className="flex items-center gap-3">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-accent-green">
+    <div className="group flex items-center gap-3">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-blue via-accent-teal to-accent-green text-white shadow-glow-blue transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
         <Icon size={22} strokeWidth={2} />
       </span>
       <div className="flex flex-col">
